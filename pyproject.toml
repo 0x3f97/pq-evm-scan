@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pq-evm-scan"
+version = "0.1.0"
+description = "Read-only post-quantum migration-readiness inventory for EVM contracts"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+pq-evm-scan = "pq_evm_scan.cli:main"
+
+[tool.setuptools]
+packages = ["pq_evm_scan"]

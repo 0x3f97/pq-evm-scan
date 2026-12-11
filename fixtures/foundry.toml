@@ -1,0 +1,20 @@
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+solc_version = "0.8.28"
+evm_version = "prague"
+optimizer = true
+optimizer_runs = 200
+bytecode_hash = "ipfs"
+
+# Same sources compiled through the IR pipeline. The scanner must still
+# resolve precompile addresses when solc moves them across basic blocks.
+[profile.viair]
+src = "src"
+test = "test"
+out = "out-viair"
+solc_version = "0.8.28"
+evm_version = "prague"
+optimizer = true
+via_ir = true

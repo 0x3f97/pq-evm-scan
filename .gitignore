@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+fixtures/cache/
+fixtures/broadcast/
+*.egg-info/
+build/
+dist/

@@ -1,0 +1,84 @@
+[
+  {
+    "address": "0x41675C099F32341bf84BFc5382aF534df5C7461a",
+    "label": "Safe v1.4.1 singleton",
+    "notes": "multisig logic used by Safe proxies"
+  },
+  {
+    "address": "0xd9Db270c1B5E3Bd161E8c8503c55cEABeE709552",
+    "label": "Safe v1.3.0 singleton",
+    "notes": "multisig logic used by Safe proxies"
+  },
+  {
+    "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+    "label": "Uniswap Permit2",
+    "notes": "signature-based token approvals"
+  },
+  {
+    "address": "0x0000000071727De22E5E9d8BAf0edAc6f37da032",
+    "label": "ERC-4337 EntryPoint v0.7"
+  },
+  {
+    "address": "0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108",
+    "label": "ERC-4337 EntryPoint v0.8"
+  },
+  {
+    "address": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    "label": "USDC (FiatTokenProxy)",
+    "notes": "EIP-2612 permit + EIP-3009"
+  },
+  {
+    "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+    "label": "UNI token",
+    "notes": "permit + delegateBySig, no proxy"
+  },
+  {
+    "address": "0x98f3c9e6E3fAce36bAAd05FE09d375Ef1464288B",
+    "label": "Wormhole Core Bridge",
+    "notes": "guardian-signed messages"
+  },
+  {
+    "address": "0x32400084C286CF3E17e7B677ea9583e60a000324",
+    "label": "zkSync Era Diamond",
+    "notes": "rollup state transition"
+  },
+  {
+    "address": "0x5D5d33B16D9e79d9d9b8196ec760e70a31A44711",
+    "label": "zkSync Era DualVerifier",
+    "notes": "getVerifier() of the zkSync diamond",
+    "parent": "0x32400084C286CF3E17e7B677ea9583e60a000324"
+  },
+  {
+    "address": "0xa13BAF47339d63B743e7Da8741db5456DAc1E556",
+    "label": "Scroll ScrollChain",
+    "notes": "rollup contract"
+  },
+  {
+    "address": "0xb15417122fB6E853d84e498517268d33d7301e74",
+    "label": "Scroll ZkEvmVerifierPostFeynman",
+    "notes": "latestVerifier(10) of Scroll MultipleVersionRollupVerifier 0x4CEA3E866e7c57fD75CB0CA3E9F5f1151D4Ead3F, which ScrollChain.verifier() points to",
+    "parent": "0xa13BAF47339d63B743e7Da8741db5456DAc1E556"
+  },
+  {
+    "address": "0xd19d4B5d358258f05D7B411E21A1460D11B0876F",
+    "label": "Linea Rollup",
+    "notes": "rollup contract"
+  },
+  {
+    "address": "0x0B3943f4B1397C7a9f268D8b84f127A78C66414C",
+    "label": "Linea PlonkVerifierFull",
+    "notes": "verifiers(0) of Linea Rollup",
+    "parent": "0xd19d4B5d358258f05D7B411E21A1460D11B0876F"
+  },
+  {
+    "address": "0x1C3A3da552b8662CD69538356b1E7c2E9CC1EBD8",
+    "label": "Polygon zkEVM FflonkVerifier",
+    "notes": "rollupTypeMap(1).verifier of PolygonRollupManager",
+    "parent": "0x5132A183E9F3CB7C848b0AAC5Ae0c4f0491B7aB2"
+  },
+  {
+    "address": "0x00000000219ab540356cBB839Cbe05303d7705Fa",
+    "label": "Beacon Deposit Contract",
+    "notes": "control: SHA-256 only"
+  }
+]

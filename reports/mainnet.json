@@ -1,0 +1,1905 @@
+{
+  "tool": "pq-evm-scan",
+  "version": "0.1.0",
+  "chain_id": 1,
+  "block": 26605495,
+  "generated_utc": "2026-12-11T07:33:10Z",
+  "results": [
+    {
+      "address": "0x41675c099f32341bf84bfc5382af534df5c7461a",
+      "chain_id": 1,
+      "block": "0x195f7b7",
+      "code_size": 23579,
+      "proxy": {
+        "kind": "none",
+        "implementations": [],
+        "admin": null,
+        "admin_source": null,
+        "uups": false,
+        "upgrade_selectors": [],
+        "upgradeable": false
+      },
+      "analysis_caveats": {
+        "unresolved_call_sites": 10,
+        "unresolved_jumps": 22,
+        "truncated": false
+      },
+      "source": [
+        {
+          "name": "Safe",
+          "compiler": "0.7.6+commit.7338295f",
+          "files": 16,
+          "patterns": [
+            {
+              "pattern": "ecrecover",
+              "family": "secp256k1",
+              "meaning": "raw ecrecover call",
+              "count": 2,
+              "files": [
+                "Safe.sol"
+              ]
+            },
+            {
+              "pattern": "ERC-1271",
+              "family": "secp256k1",
+              "meaning": "ERC-1271 contract signature hook",
+              "count": 1,
+              "files": [
+                "Safe.sol"
+              ]
+            },
+            {
+              "pattern": "EIP-712",
+              "family": "secp256k1",
+              "meaning": "typed-data signing domain",
+              "count": 2,
+              "files": [
+                "Safe.sol"
+              ]
+            }
+          ],
+          "address": "0x41675c099f32341bf84bfc5382af534df5c7461a"
+        }
+      ],
+      "source_name": "Safe",
+      "dependencies": [],
+      "families": [
+        "secp256k1"
+      ],
+      "dependency_families": [],
+      "findings": [
+        {
+          "where": "self:0x41675c099f32341bf84bfc5382af534df5c7461a",
+          "kind": "precompile-call",
+          "family": "secp256k1",
+          "class": "PQ-MIGRATE",
+          "detail": "STATICCALL to ECRECOVER (0x01): secp256k1 ECDSA public-key recovery",
+          "pcs": [
+            8637,
+            8744
+          ]
+        },
+        {
+          "where": "self:0x41675c099f32341bf84bfc5382af534df5c7461a",
+          "kind": "selector",
+          "family": "secp256k1",
+          "class": "PQ-MIGRATE",
+          "detail": "selector 0x6a761202 execTransaction: Safe multisig execution (owner signatures)",
+          "pcs": [
+            260,
+            271
+          ]
+        },
+        {
+          "where": "self:0x41675c099f32341bf84bfc5382af534df5c7461a",
+          "kind": "selector",
+          "family": "secp256k1",
+          "class": "PQ-MIGRATE",
+          "detail": "selector 0x20c13b0b isValidSignature: legacy ERC-1271 hook",
+          "pcs": [
+            7654,
+            7716
+          ]
+        }
+      ],
+      "source_patterns": [
+        "EIP-712",
+        "ERC-1271",
+        "ecrecover"
+      ],
+      "app_category": "multisig",
+      "readiness": "IMMUTABLE",
+      "recommendations": [
+        "Route authorization through an account-validation hook (ERC-4337 validateUserOp / ERC-1271) so the signer can move to a NIST PQ signature (ML-DSA, FIPS 204, or hash-based SLH-DSA, FIPS 205) without a new address."
+      ],
+      "pq_dependency": true,
+      "label": "Safe v1.4.1 singleton",
+      "notes": "multisig logic used by Safe proxies"
+    },
+    {
+      "address": "0xd9db270c1b5e3bd161e8c8503c55ceabee709552",
+      "chain_id": 1,
+      "block": "0x195f7b7",
+      "code_size": 22958,
+      "proxy": {
+        "kind": "none",
+        "implementations": [],
+        "admin": null,
+        "admin_source": null,
+        "uups": false,
+        "upgrade_selectors": [],
+        "upgradeable": false
+      },
+      "analysis_caveats": {
+        "unresolved_call_sites": 9,
+        "unresolved_jumps": 18,
+        "truncated": false
+      },
+      "source": [
+        {
+          "name": "GnosisSafe",
+          "compiler": "0.7.6+commit.7338295f",
+          "files": 43,
+          "patterns": [
+            {
+              "pattern": "ecrecover",
+              "family": "secp256k1",
+              "meaning": "raw ecrecover call",
+              "count": 2,
+              "files": [
+                "GnosisSafe.sol"
+              ]
+            },
+            {
+              "pattern": "ERC-1271",
+              "family": "secp256k1",
+              "meaning": "ERC-1271 contract signature hook",
+              "count": 4,
+              "files": [
+                "GnosisSafe.sol",
+                "CompatibilityFallbackHandler.sol"
+              ]
+            },
+            {
+              "pattern": "EIP-712",
+              "family": "secp256k1",
+              "meaning": "typed-data signing domain",
+              "count": 4,
+              "files": [
+                "GnosisSafe.sol",
+                "Migrate_1_3_0_to_1_2_0.sol"
+              ]
+            }
+          ],
+          "address": "0xd9db270c1b5e3bd161e8c8503c55ceabee709552"
+        }
+      ],
+      "source_name": "GnosisSafe",
+      "dependencies": [],
+      "families": [
+        "secp256k1"
+      ],
+      "dependency_families": [],
+      "findings": [
+        {
+          "where": "self:0xd9db270c1b5e3bd161e8c8503c55ceabee709552",
+          "kind": "precompile-call",
+          "family": "secp256k1",
+          "class": "PQ-MIGRATE",
+          "detail": "STATICCALL to ECRECOVER (0x01): secp256k1 ECDSA public-key recovery",
+          "pcs": [
+            8743,
+            8850
+          ]
+        },
+        {
+          "where": "self:0xd9db270c1b5e3bd161e8c8503c55ceabee709552",
+          "kind": "selector",
+          "family": "secp256k1",
+          "class": "PQ-MIGRATE",
+          "detail": "selector 0x6a761202 execTransaction: Safe multisig execution (owner signatures)",
+          "pcs": [
+            271,
+            282
+          ]
+        },
+        {
+          "where": "self:0xd9db270c1b5e3bd161e8c8503c55ceabee709552",
+          "kind": "selector",
+          "family": "secp256k1",
+          "class": "PQ-MIGRATE",
+          "detail": "selector 0x20c13b0b isValidSignature: legacy ERC-1271 hook",
+          "pcs": [
+            7760,
+            7822
+          ]
+        }
+      ],
+      "source_patterns": [
+        "EIP-712",
+        "ERC-1271",
+        "ecrecover"
+      ],
+      "app_category": "multisig",
+      "readiness": "IMMUTABLE",
+      "recommendations": [
+        "Route authorization through an account-validation hook (ERC-4337 validateUserOp / ERC-1271) so the signer can move to a NIST PQ signature (ML-DSA, FIPS 204, or hash-based SLH-DSA, FIPS 205) without a new address."
+      ],
+      "pq_dependency": true,
+      "label": "Safe v1.3.0 singleton",
+      "notes": "multisig logic used by Safe proxies"
+    },
+    {
+      "address": "0x000000000022d473030f116ddee9f6b43ac78ba3",
+      "chain_id": 1,
+      "block": "0x195f7b7",
+      "code_size": 9152,
+      "proxy": {
+        "kind": "none",
+        "implementations": [],
+        "admin": null,
+        "admin_source": null,
+        "uups": false,
+        "upgrade_selectors": [],
+        "upgradeable": false
+      },
+      "analysis_caveats": {
+        "unresolved_call_sites": 2,
+        "unresolved_jumps": 17,
+        "truncated": false
+      },
+      "source": [
+        {
+          "name": "Permit2",
+          "compiler": "0.8.17+commit.8df45f5f",
+          "files": 30,
+          "patterns": [
+            {
+              "pattern": "EIP-712",
+              "family": "secp256k1",
+              "meaning": "typed-data signing domain",
+              "count": 44,
+              "files": [
+                "EIP712.sol",
+                "AllowanceTransfer.sol",
+                "SignatureTransfer.sol",
+                "ERC20.sol"
+              ]
+            },
+            {
+              "pattern": "EIP-2612 permit",
+              "family": "secp256k1",
+              "meaning": "signature-authorized approval",
+              "count": 7,
+              "files": [
+                "AllowanceTransfer.sol",
+                "ERC20.sol"
+              ]
+            },
+            {
+              "pattern": "ecrecover",
+              "family": "secp256k1",
+              "meaning": "raw ecrecover call",
+              "count": 5,
+              "files": [
+                "ERC20.sol",
+                "SignatureVerification.sol"
+              ]
+            },
+            {
+              "pattern": "ERC-1271",
+              "family": "secp256k1",
+              "meaning": "ERC-1271 contract signature hook",
+              "count": 2,
+              "files": [
+                "SignatureVerification.sol"
+              ]
+            }
+          ],
+          "address": "0x000000000022d473030f116ddee9f6b43ac78ba3"
+        }
+      ],
+      "source_name": "Permit2",
+      "dependencies": [],
+      "families": [
+        "secp256k1"
+      ],
+      "dependency_families": [],
+      "findings": [
+        {
+          "where": "self:0x000000000022d473030f116ddee9f6b43ac78ba3",
+          "kind": "precompile-call",
+          "family": "secp256k1",
+          "class": "PQ-MIGRATE",
+          "detail": "STATICCALL to ECRECOVER (0x01): secp256k1 ECDSA public-key recovery",
+          "pcs": [
+            8478
+          ]
+        },
+        {
+          "where": "self:0x000000000022d473030f116ddee9f6b43ac78ba3",
+          "kind": "selector",
+          "family": "secp256k1",
+          "class": "PQ-MIGRATE",
+          "detail": "selector 0x2b67b570 permit: Permit2 single allowance permit",
+          "pcs": [
+            64
+          ]
+        },
+        {
+          "where": "self:0x000000000022d473030f116ddee9f6b43ac78ba3",
+          "kind": "selector",
+          "family": "secp256k1",
+          "class": "PQ-MIGRATE",
+          "detail": "selector 0x30f28b7a permitTransferFrom: Permit2 signature transfer",
+          "pcs": [
+            75
+          ]
+        }
+      ],
+      "source_patterns": [
+        "EIP-2612 permit",
+        "EIP-712",
+        "ERC-1271",
+        "ecrecover"
+      ],
+      "app_category": "signature-permit",
+      "readiness": "IMMUTABLE",
+      "recommendations": [
+        "Route authorization through an account-validation hook (ERC-4337 validateUserOp / ERC-1271) so the signer can move to a NIST PQ signature (ML-DSA, FIPS 204, or hash-based SLH-DSA, FIPS 205) without a new address."
+      ],
+      "pq_dependency": true,
+      "label": "Uniswap Permit2",
+      "notes": "signature-based token approvals"
+    },
+    {
+      "address": "0x0000000071727de22e5e9d8baf0edac6f37da032",
+      "chain_id": 1,
+      "block": "0x195f7b7",
+      "code_size": 16035,
+      "proxy": {
+        "kind": "none",
+        "implementations": [],
+        "admin": null,
+        "admin_source": null,
+        "uups": false,
+        "upgrade_selectors": [],
+        "upgradeable": false
+      },
+      "analysis_caveats": {
+        "unresolved_call_sites": 12,
+        "unresolved_jumps": 29,
+        "truncated": false
+      },
+      "source": [
+        {
+          "name": "EntryPoint",
+          "compiler": "0.8.23+commit.f704f362",
+          "files": 18,
+          "patterns": [],
+          "address": "0x0000000071727de22e5e9d8baf0edac6f37da032"
+        }
+      ],
+      "source_name": "EntryPoint",
+      "dependencies": [],
+      "families": [
+        "aa"
+      ],
+      "dependency_families": [],
+      "findings": [
+        {
+          "where": "self:0x0000000071727de22e5e9d8baf0edac6f37da032",
+          "kind": "selector",
+          "family": "aa",
+          "class": "HOOK",
+          "detail": "selector 0x765e827f handleOps: ERC-4337 v0.7/v0.8 EntryPoint (signature scheme lives in each account)",
+          "pcs": [
+            153
+          ]
+        }
+      ],
+      "source_patterns": [],
+      "app_category": "aa-entrypoint",
+      "readiness": "HOOK",
+      "recommendations": [],
+      "pq_dependency": false,
+      "label": "ERC-4337 EntryPoint v0.7"
+    },
+    {
+      "address": "0x4337084d9e255ff0702461cf8895ce9e3b5ff108",
+      "chain_id": 1,
+      "block": "0x195f7b7",
+      "code_size": 21738,
+      "proxy": {
+        "kind": "none",
+        "implementations": [],
+        "admin": null,
+        "admin_source": null,
+        "uups": false,
+        "upgrade_selectors": [],
+        "upgradeable": false
+      },
+      "analysis_caveats": {
+        "unresolved_call_sites": 15,
+        "unresolved_jumps": 32,
+        "truncated": false
+      },
+      "source": [
+        {
+          "name": "EntryPoint",
+          "compiler": "0.8.28+commit.7893614a",
+          "files": 31,
+          "patterns": [
+            {
+              "pattern": "EIP-712",
+              "family": "secp256k1",
+              "meaning": "typed-data signing domain",
+              "count": 6,
+              "files": [
+                "EIP712.sol",
+                "EntryPoint.sol"
+              ]
+            }
+          ],
+          "address": "0x4337084d9e255ff0702461cf8895ce9e3b5ff108"
+        }
+      ],
+      "source_name": "EntryPoint",
+      "dependencies": [],
+      "families": [
+        "aa"
+      ],
+      "dependency_families": [],
+      "findings": [
+        {
+          "where": "self:0x4337084d9e255ff0702461cf8895ce9e3b5ff108",
+          "kind": "selector",
+          "family": "aa",
+          "class": "HOOK",
+          "detail": "selector 0x765e827f handleOps: ERC-4337 v0.7/v0.8 EntryPoint (signature scheme lives in each account)",
+          "pcs": [
+            190
+          ]
+        }
+      ],
+      "source_patterns": [
+        "EIP-712"
+      ],
+      "app_category": "aa-entrypoint",
+      "readiness": "HOOK",
+      "recommendations": [],
+      "pq_dependency": false,
+      "label": "ERC-4337 EntryPoint v0.8"
+    },
+    {
+      "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "chain_id": 1,
+      "block": "0x195f7b7",
+      "code_size": 2186,
+      "proxy": {
+        "kind": "zos",
+        "implementations": [
+          "0x43506849d7c04f9138d1a2050bbf3a0c054402dd"
+        ],
+        "admin": "0x807a96288a1a408dbc13de2b1d087d10356395d2",
+        "admin_source": "zos.admin",
+        "uups": false,
+        "upgrade_selectors": [],
+        "upgradeable": true
+      },
+      "analysis_caveats": {
+        "unresolved_call_sites": 4,
+        "unresolved_jumps": 33,
+        "truncated": false
+      },
+      "source": [
+        {
+          "name": "FiatTokenProxy",
+          "compiler": "0.4.24+commit.e67f0147",
+          "files": 1,
+          "patterns": [],
+          "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48"
+        },
+        {
+          "name": "FiatTokenV2_2",
+          "compiler": "0.6.12+commit.27d51765",
+          "files": 23,
+          "patterns": [
+            {
+              "pattern": "SignatureChecker",
+              "family": "secp256k1",
+              "meaning": "EOA-or-ERC-1271 signature check",
+              "count": 2,
+              "files": [
+                "EIP2612.sol",
+                "EIP3009.sol"
+              ]
+            },
+            {
+              "pattern": "EIP-712",
+              "family": "secp256k1",
+              "meaning": "typed-data signing domain",
+              "count": 20,
+              "files": [
+                "EIP2612.sol",
+                "EIP3009.sol",
+                "EIP712.sol",
+                "FiatTokenV2.sol",
+                "EIP712Domain.sol",
+                "FiatTokenV2_2.sol"
+              ]
+            },
+            {
+              "pattern": "ecrecover",
+              "family": "secp256k1",
+              "meaning": "raw ecrecover call",
+              "count": 1,
+              "files": [
+                "ECRecover.sol"
+              ]
+            },
+            {
+              "pattern": "EIP-2612 permit",
+              "family": "secp256k1",
+              "meaning": "signature-authorized approval",
+              "count": 3,
+              "files": [
+                "FiatTokenV2.sol",
+                "FiatTokenV2_2.sol"
+              ]
+            },
+            {
+              "pattern": "ECDSA.recover",
+              "family": "secp256k1",
+              "meaning": "OpenZeppelin/Solady ECDSA recover",
+              "count": 1,
+              "files": [
+                "SignatureChecker.sol"
+              ]
+            }
+          ],
+          "address": "0x43506849d7c04f9138d1a2050bbf3a0c054402dd"
+        }
+      ],
+      "source_name": "FiatTokenV2_2",
+      "dependencies": [
+        {
+          "address": "0x800c32eaa2a6c93cf4cb51794450ed77fbfbb172",
+          "chain_id": 1,
+          "block": "0x195f7b7",
+          "code_size": 1741,
+          "proxy": {
+            "kind": "none",
+            "implementations": [],
+            "admin": null,
+            "admin_source": null,
+            "uups": false,
+            "upgrade_selectors": [],
+            "upgradeable": false
+          },
+          "analysis_caveats": {
+            "unresolved_call_sites": 1,
+            "unresolved_jumps": 2,
+            "truncated": false
+          },
+          "source": [
+            {
+              "name": "SignatureChecker",
+              "compiler": "0.6.12+commit.27d51765",
+              "files": 3,
+              "patterns": [
+                {
+                  "pattern": "ECDSA.recover",
+                  "family": "secp256k1",
+                  "meaning": "OpenZeppelin/Solady ECDSA recover",
+                  "count": 1,
+                  "files": [
+                    "SignatureChecker.sol"
+                  ]
+                },
+                {
+                  "pattern": "ecrecover",
+                  "family": "secp256k1",
+                  "meaning": "raw ecrecover call",
+                  "count": 1,
+                  "files": [
+                    "ECRecover.sol"
+                  ]
+                }
+              ],
+              "address": "0x800c32eaa2a6c93cf4cb51794450ed77fbfbb172"
+            }
+          ],
+          "source_name": "SignatureChecker",
+          "dependencies": [],
+          "families": [
+            "secp256k1"
+          ],
+          "dependency_families": [],
+          "findings": [
+            {
+              "where": "self:0x800c32eaa2a6c93cf4cb51794450ed77fbfbb172",
+              "kind": "precompile-call",
+              "family": "secp256k1",
+              "class": "PQ-MIGRATE",
+              "detail": "STATICCALL to ECRECOVER (0x01): secp256k1 ECDSA public-key recovery",
+              "pcs": [
+                1377
+              ]
+            },
+            {
+              "where": "self:0x800c32eaa2a6c93cf4cb51794450ed77fbfbb172",
+              "kind": "selector",
+              "family": "secp256k1",
+              "class": "PQ-MIGRATE",
+              "detail": "selector 0x1626ba7e isValidSignature: ERC-1271 contract signature hook",
+              "pcs": [
+                544
+              ]
+            },
+            {
+              "where": "self:0x800c32eaa2a6c93cf4cb51794450ed77fbfbb172",
+              "kind": "curve-constant",
+              "family": "secp256k1",
+              "class": "PQ-MIGRATE",
+              "detail": "PUSH32 secp256k1 n/2 (ECDSA low-s malleability bound)",
+              "pcs": [
+                1072
+              ]
+            }
+          ],
+          "source_patterns": [
+            "ECDSA.recover",
+            "ecrecover"
+          ],
+          "app_category": "signature-auth",
+          "readiness": "REPOINTABLE",
+          "recommendations": [
+            "Route authorization through an account-validation hook (ERC-4337 validateUserOp / ERC-1271) so the signer can move to a NIST PQ signature (ML-DSA, FIPS 204, or hash-based SLH-DSA, FIPS 205) without a new address."
+          ],
+          "pq_dependency": true,
+          "via": "address constant / immutable in parent bytecode"
+        }
+      ],
+      "families": [
+        "secp256k1"
+      ],
+      "dependency_families": [],
+      "findings": [
+        {
+          "where": "implementation:0x43506849d7c04f9138d1a2050bbf3a0c054402dd",
+          "kind": "selector",
+          "family": "secp256k1",
+          "class": "PQ-MIGRATE",
+          "detail": "selector 0xe3ee160e transferWithAuthorization: EIP-3009 transfer with authorization",
+          "pcs": [
+            55,
+            126
+          ]
+        },
+        {
+          "where": "implementation:0x43506849d7c04f9138d1a2050bbf3a0c054402dd",
+          "kind": "selector",
+          "family": "secp256k1",
+          "class": "PQ-MIGRATE",
+          "detail": "selector 0xd505accf permit: EIP-2612 permit (ECDSA-authorized approval)",
+          "pcs": [
+            164,
+            175
+          ]
+        }
+      ],
+      "source_patterns": [
+        "ECDSA.recover",
+        "EIP-2612 permit",
+        "EIP-712",
+        "SignatureChecker",
+        "ecrecover"
+      ],
+      "app_category": "signature-permit",
+      "readiness": "UPGRADEABLE",
+      "recommendations": [
+        "Route authorization through an account-validation hook (ERC-4337 validateUserOp / ERC-1271) so the signer can move to a NIST PQ signature (ML-DSA, FIPS 204, or hash-based SLH-DSA, FIPS 205) without a new address."
+      ],
+      "pq_dependency": true,
+      "label": "USDC (FiatTokenProxy)",
+      "notes": "EIP-2612 permit + EIP-3009"
+    },
+    {
+      "address": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+      "chain_id": 1,
+      "block": "0x195f7b7",
+      "code_size": 12567,
+      "proxy": {
+        "kind": "none",
+        "implementations": [],
+        "admin": null,
+        "admin_source": null,
+        "uups": false,
+        "upgrade_selectors": [],
+        "upgradeable": false
+      },
+      "analysis_caveats": {
+        "unresolved_call_sites": 2,
+        "unresolved_jumps": 4,
+        "truncated": false
+      },
+      "source": [
+        {
+          "name": "Uni",
+          "compiler": "0.5.16+commit.9c3226ce",
+          "files": 1,
+          "patterns": [
+            {
+              "pattern": "ecrecover",
+              "family": "secp256k1",
+              "meaning": "raw ecrecover call",
+              "count": 2,
+              "files": [
+                "Uni.sol"
+              ]
+            },
+            {
+              "pattern": "EIP-2612 permit",
+              "family": "secp256k1",
+              "meaning": "signature-authorized approval",
+              "count": 1,
+              "files": [
+                "Uni.sol"
+              ]
+            },
+            {
+              "pattern": "EIP-712",
+              "family": "secp256k1",
+              "meaning": "typed-data signing domain",
+              "count": 1,
+              "files": [
+                "Uni.sol"
+              ]
+            }
+          ],
+          "address": "0x1f9840a85d5af5bf1d1762f925bdaddc4201f984"
+        }
+      ],
+      "source_name": "Uni",
+      "dependencies": [],
+      "families": [
+        "secp256k1"
+      ],
+      "dependency_families": [],
+      "findings": [
+        {
+          "where": "self:0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+          "kind": "selector",
+          "family": "secp256k1",
+          "class": "PQ-MIGRATE",
+          "detail": "selector 0xc3cda520 delegateBySig: Compound-style vote delegation by signature",
+          "pcs": [
+            126
+          ]
+        },
+        {
+          "where": "self:0x1f9840a85d5af5bf1d1762f925bdaddc4201f984",
+          "kind": "selector",
+          "family": "secp256k1",
+          "class": "PQ-MIGRATE",
+          "detail": "selector 0xd505accf permit: EIP-2612 permit (ECDSA-authorized approval)",
+          "pcs": [
+            137
+          ]
+        }
+      ],
+      "source_patterns": [
+        "EIP-2612 permit",
+        "EIP-712",
+        "ecrecover"
+      ],
+      "app_category": "signature-permit",
+      "readiness": "IMMUTABLE",
+      "recommendations": [
+        "Route authorization through an account-validation hook (ERC-4337 validateUserOp / ERC-1271) so the signer can move to a NIST PQ signature (ML-DSA, FIPS 204, or hash-based SLH-DSA, FIPS 205) without a new address."
+      ],
+      "pq_dependency": true,
+      "label": "UNI token",
+      "notes": "permit + delegateBySig, no proxy"
+    },
+    {
+      "address": "0x98f3c9e6e3face36baad05fe09d375ef1464288b",
+      "chain_id": 1,
+      "block": "0x195f7b7",
+      "code_size": 680,
+      "proxy": {
+        "kind": "eip1967",
+        "implementations": [
+          "0x3c3d457f1522d3540ab3325aa5f1864e34cba9d0"
+        ],
+        "admin": null,
+        "admin_source": "upgrade function in implementation: submitContractUpgrade(bytes)",
+        "uups": false,
+        "upgrade_selectors": [
+          "submitContractUpgrade(bytes)"
+        ],
+        "upgradeable": true
+      },
+      "analysis_caveats": {
+        "unresolved_call_sites": 5,
+        "unresolved_jumps": 14,
+        "truncated": false
+      },
+      "source": [
+        {
+          "name": "Implementation",
+          "compiler": "0.8.4+commit.c7e474f2",
+          "files": 13,
+          "patterns": [
+            {
+              "pattern": "ecrecover",
+              "family": "secp256k1",
+              "meaning": "raw ecrecover call",
+              "count": 1,
+              "files": [
+                "Messages.sol"
+              ]
+            }
+          ],
+          "address": "0x3c3d457f1522d3540ab3325aa5f1864e34cba9d0"
+        }
+      ],
+      "source_name": "Implementation",
+      "dependencies": [],
+      "families": [
+        "secp256k1"
+      ],
+      "dependency_families": [],
+      "findings": [
+        {
+          "where": "implementation:0x3c3d457f1522d3540ab3325aa5f1864e34cba9d0",
+          "kind": "selector",
+          "family": "secp256k1",
+          "class": "PQ-MIGRATE",
+          "detail": "selector 0xc0fd8bde parseAndVerifyVM: guardian-signed bridge message verification (Wormhole-style VAA)",
+          "pcs": [
+            195
+          ]
+        }
+      ],
+      "source_patterns": [
+        "ecrecover"
+      ],
+      "app_category": "bridge",
+      "readiness": "UPGRADEABLE",
+      "recommendations": [
+        "Route authorization through an account-validation hook (ERC-4337 validateUserOp / ERC-1271) so the signer can move to a NIST PQ signature (ML-DSA, FIPS 204, or hash-based SLH-DSA, FIPS 205) without a new address."
+      ],
+      "pq_dependency": true,
+      "label": "Wormhole Core Bridge",
+      "notes": "guardian-signed messages"
+    },
+    {
+      "address": "0x32400084c286cf3e17e7b677ea9583e60a000324",
+      "chain_id": 1,
+      "block": "0x195f7b7",
+      "code_size": 4247,
+      "proxy": {
+        "kind": "diamond",
+        "implementations": [
+          "0x9cfa4daedbf2cdabdbff3776ddd741e48380e6f2",
+          "0x218366567dbe28941889e17f7b029874731895f0",
+          "0x7ed1e478da92b3fd33f7c566512f4a0b958cbba8",
+          "0x826729003e0b35c5343eb5bd19277b86ba2e7710",
+          "0xc4fe5fa76325f4c1014e0b11ddbd8aa441db2af4",
+          "0xc188e345d448770750f0b40cde84e9ecf327430a"
+        ],
+        "admin": "0x2cf3bd6a9056b39999f3883955e183f655345063",
+        "admin_source": "getAdmin()",
+        "uups": false,
+        "upgrade_selectors": [],
+        "upgradeable": true
+      },
+      "analysis_caveats": {
+        "unresolved_call_sites": 56,
+        "unresolved_jumps": 77,
+        "truncated": false
+      },
+      "source": [
+        {
+          "name": "DiamondProxy",
+          "compiler": "0.8.17+commit.8df45f5f",
+          "files": 4,
+          "patterns": [],
+          "address": "0x32400084c286cf3e17e7b677ea9583e60a000324"
+        },
+        {
+          "name": "AdminFacet",
+          "compiler": "0.8.28+commit.7893614a",
+          "files": 46,
+          "patterns": [],
+          "address": "0x9cfa4daedbf2cdabdbff3776ddd741e48380e6f2"
+        },
+        {
+          "name": "GettersFacet",
+          "compiler": "0.8.28+commit.7893614a",
+          "files": 36,
+          "patterns": [],
+          "address": "0x218366567dbe28941889e17f7b029874731895f0"
+        },
+        {
+          "name": "MailboxFacet",
+          "compiler": "0.8.28+commit.7893614a",
+          "files": 76,
+          "patterns": [],
+          "address": "0x7ed1e478da92b3fd33f7c566512f4a0b958cbba8"
+        },
+        {
+          "name": "ExecutorFacet",
+          "compiler": "0.8.28+commit.7893614a",
+          "files": 66,
+          "patterns": [],
+          "address": "0x826729003e0b35c5343eb5bd19277b86ba2e7710"
+        },
+        {
+          "name": "MigratorFacet",
+          "compiler": "0.8.28+commit.7893614a",
+          "files": 46,
+          "patterns": [],
+          "address": "0xc4fe5fa76325f4c1014e0b11ddbd8aa441db2af4"
+        },
+        {
+          "name": "CommitterFacet",
+          "compiler": "0.8.28+commit.7893614a",
+          "files": 69,
+          "patterns": [],
+          "address": "0xc188e345d448770750f0b40cde84e9ecf327430a"
+        }
+      ],
+      "source_name": "CommitterFacet",
+      "dependencies": [],
+      "families": [],
+      "dependency_families": [
+        "bn254"
+      ],
+      "findings": [],
+      "source_patterns": [],
+      "app_category": "rollup",
+      "readiness": "UPGRADEABLE",
+      "recommendations": [
+        "Plan a proof-system change to a hash-based (FRI/STARK-style) verifier; keep the verifier address behind an upgradeable router so it can be replaced."
+      ],
+      "pq_dependency": true,
+      "label": "zkSync Era Diamond",
+      "notes": "rollup state transition",
+      "storage_dependencies": [
+        "0x5d5d33b16d9e79d9d9b8196ec760e70a31a44711"
+      ]
+    },
+    {
+      "address": "0x5d5d33b16d9e79d9d9b8196ec760e70a31a44711",
+      "chain_id": 1,
+      "block": "0x195f7b7",
+      "code_size": 1836,
+      "proxy": {
+        "kind": "none",
+        "implementations": [],
+        "admin": null,
+        "admin_source": null,
+        "uups": false,
+        "upgrade_selectors": [],
+        "upgradeable": false
+      },
+      "analysis_caveats": {
+        "unresolved_call_sites": 1,
+        "unresolved_jumps": 3,
+        "truncated": false
+      },
+      "source": [
+        {
+          "name": "DualVerifier",
+          "compiler": "0.8.28+commit.7893614a",
+          "files": 4,
+          "patterns": [],
+          "address": "0x5d5d33b16d9e79d9d9b8196ec760e70a31a44711"
+        }
+      ],
+      "source_name": "DualVerifier",
+      "dependencies": [
+        {
+          "address": "0x71ef07eb0bafe5342f7d9513fe7a544dc90b8001",
+          "chain_id": 1,
+          "block": "0x195f7b7",
+          "code_size": 17228,
+          "proxy": {
+            "kind": "none",
+            "implementations": [],
+            "admin": null,
+            "admin_source": null,
+            "uups": false,
+            "upgrade_selectors": [],
+            "upgradeable": false
+          },
+          "analysis_caveats": {
+            "unresolved_call_sites": 0,
+            "unresolved_jumps": 1,
+            "truncated": false
+          },
+          "source": [],
+          "source_name": null,
+          "dependencies": [],
+          "families": [
+            "bn254"
+          ],
+          "dependency_families": [],
+          "findings": [
+            {
+              "where": "self:0x71ef07eb0bafe5342f7d9513fe7a544dc90b8001",
+              "kind": "precompile-call",
+              "family": "modexp",
+              "class": "REVIEW",
+              "detail": "STATICCALL to MODEXP (0x05): big-integer modular exponentiation",
+              "pcs": [
+                3240
+              ]
+            },
+            {
+              "where": "self:0x71ef07eb0bafe5342f7d9513fe7a544dc90b8001",
+              "kind": "precompile-call",
+              "family": "bn254",
+              "class": "PQ-MIGRATE",
+              "detail": "STATICCALL to BN254_MUL (0x07): alt_bn128 G1 scalar multiplication",
+              "pcs": [
+                3321,
+                3685
+              ]
+            },
+            {
+              "where": "self:0x71ef07eb0bafe5342f7d9513fe7a544dc90b8001",
+              "kind": "precompile-call",
+              "family": "bn254",
+              "class": "PQ-MIGRATE",
+              "detail": "STATICCALL to BN254_ADD (0x06): alt_bn128 G1 addition",
+              "pcs": [
+                3408,
+                3524,
+                3610,
+                3708
+              ]
+            },
+            {
+              "where": "self:0x71ef07eb0bafe5342f7d9513fe7a544dc90b8001",
+              "kind": "precompile-call",
+              "family": "bn254",
+              "class": "PQ-MIGRATE",
+              "detail": "STATICCALL to BN254_PAIRING (0x08): alt_bn128 optimal-ate pairing check",
+              "pcs": [
+                16837
+              ]
+            },
+            {
+              "where": "self:0x71ef07eb0bafe5342f7d9513fe7a544dc90b8001",
+              "kind": "curve-constant",
+              "family": "bn254",
+              "class": "PQ-MIGRATE",
+              "detail": "PUSH32 BN254 scalar-field prime r",
+              "pcs": [
+                3194,
+                6653,
+                6697,
+                6741,
+                6785,
+                6829,
+                6873,
+                6917
+              ]
+            },
+            {
+              "where": "self:0x71ef07eb0bafe5342f7d9513fe7a544dc90b8001",
+              "kind": "curve-constant",
+              "family": "bn254",
+              "class": "PQ-MIGRATE",
+              "detail": "PUSH32 BN254 base-field prime q",
+              "pcs": [
+                3478,
+                3771,
+                4058,
+                4113,
+                4148,
+                4185,
+                4238,
+                4277
+              ]
+            }
+          ],
+          "source_patterns": [],
+          "app_category": "zk-verifier",
+          "readiness": "REPOINTABLE",
+          "recommendations": [
+            "Plan a proof-system change to a hash-based (FRI/STARK-style) verifier; keep the verifier address behind an upgradeable router so it can be replaced."
+          ],
+          "pq_dependency": true,
+          "via": "address constant / immutable in parent bytecode"
+        },
+        {
+          "address": "0x870c0a2bd4f253dd867b2239a0d8d86f87d64128",
+          "chain_id": 1,
+          "block": "0x195f7b7",
+          "code_size": 14703,
+          "proxy": {
+            "kind": "none",
+            "implementations": [],
+            "admin": null,
+            "admin_source": null,
+            "uups": false,
+            "upgrade_selectors": [],
+            "upgradeable": false
+          },
+          "analysis_caveats": {
+            "unresolved_call_sites": 0,
+            "unresolved_jumps": 1,
+            "truncated": false
+          },
+          "source": [
+            {
+              "name": "EraVerifierFflonk",
+              "compiler": "0.8.28+commit.7893614a",
+              "files": 2,
+              "patterns": [
+                {
+                  "pattern": "BN254 pairing",
+                  "family": "bn254",
+                  "meaning": "pairing-based proof verification",
+                  "count": 1,
+                  "files": [
+                    "EraVerifierFflonk.sol"
+                  ]
+                }
+              ],
+              "address": "0x870c0a2bd4f253dd867b2239a0d8d86f87d64128"
+            }
+          ],
+          "source_name": "EraVerifierFflonk",
+          "dependencies": [],
+          "families": [
+            "bn254"
+          ],
+          "dependency_families": [],
+          "findings": [
+            {
+              "where": "self:0x870c0a2bd4f253dd867b2239a0d8d86f87d64128",
+              "kind": "precompile-call",
+              "family": "bn254",
+              "class": "PQ-MIGRATE",
+              "detail": "STATICCALL to BN254_MUL (0x07): alt_bn128 G1 scalar multiplication",
+              "pcs": [
+                13533
+              ]
+            },
+            {
+              "where": "self:0x870c0a2bd4f253dd867b2239a0d8d86f87d64128",
+              "kind": "precompile-call",
+              "family": "bn254",
+              "class": "PQ-MIGRATE",
+              "detail": "STATICCALL to BN254_ADD (0x06): alt_bn128 G1 addition",
+              "pcs": [
+                13629,
+                13744
+              ]
+            },
+            {
+              "where": "self:0x870c0a2bd4f253dd867b2239a0d8d86f87d64128",
+              "kind": "precompile-call",
+              "family": "bn254",
+              "class": "PQ-MIGRATE",
+              "detail": "STATICCALL to BN254_PAIRING (0x08): alt_bn128 optimal-ate pairing check",
+              "pcs": [
+                14172
+              ]
+            },
+            {
+              "where": "self:0x870c0a2bd4f253dd867b2239a0d8d86f87d64128",
+              "kind": "precompile-call",
+              "family": "modexp",
+              "class": "REVIEW",
+              "detail": "STATICCALL to MODEXP (0x05): big-integer modular exponentiation",
+              "pcs": [
+                14356
+              ]
+            },
+            {
+              "where": "self:0x870c0a2bd4f253dd867b2239a0d8d86f87d64128",
+              "kind": "curve-constant",
+              "family": "bn254",
+              "class": "PQ-MIGRATE",
+              "detail": "PUSH32 BN254 scalar-field prime r",
+              "pcs": [
+                694,
+                1942,
+                2003,
+                2310,
+                2412,
+                2487,
+                2522,
+                2582
+              ]
+            },
+            {
+              "where": "self:0x870c0a2bd4f253dd867b2239a0d8d86f87d64128",
+              "kind": "curve-constant",
+              "family": "bn254",
+              "class": "PQ-MIGRATE",
+              "detail": "PUSH32 BN254 base-field prime q",
+              "pcs": [
+                802,
+                838,
+                877,
+                913,
+                948,
+                985,
+                1082,
+                1121
+              ]
+            }
+          ],
+          "source_patterns": [
+            "BN254 pairing"
+          ],
+          "app_category": "zk-verifier",
+          "readiness": "REPOINTABLE",
+          "recommendations": [
+            "Plan a proof-system change to a hash-based (FRI/STARK-style) verifier; keep the verifier address behind an upgradeable router so it can be replaced."
+          ],
+          "pq_dependency": true,
+          "via": "address constant / immutable in parent bytecode"
+        }
+      ],
+      "families": [],
+      "dependency_families": [
+        "bn254"
+      ],
+      "findings": [],
+      "source_patterns": [],
+      "app_category": "zk-verifier",
+      "readiness": "REPOINTABLE",
+      "recommendations": [
+        "Plan a proof-system change to a hash-based (FRI/STARK-style) verifier; keep the verifier address behind an upgradeable router so it can be replaced."
+      ],
+      "pq_dependency": true,
+      "parent": {
+        "address": "0x32400084c286cf3e17e7b677ea9583e60a000324",
+        "can_repoint": true
+      },
+      "label": "zkSync Era DualVerifier",
+      "notes": "getVerifier() of the zkSync diamond"
+    },
+    {
+      "address": "0xa13baf47339d63b743e7da8741db5456dac1e556",
+      "chain_id": 1,
+      "block": "0x195f7b7",
+      "code_size": 2206,
+      "proxy": {
+        "kind": "eip1967",
+        "implementations": [
+          "0x0a20703878e68e587c59204cc0ea86098b8c3ba7"
+        ],
+        "admin": "0xeb803eb3f501998126bf37bb823646ed3d59d072",
+        "admin_source": "eip1967.admin",
+        "uups": false,
+        "upgrade_selectors": [],
+        "upgradeable": true
+      },
+      "analysis_caveats": {
+        "unresolved_call_sites": 9,
+        "unresolved_jumps": 38,
+        "truncated": false
+      },
+      "source": [
+        {
+          "name": "TransparentUpgradeableProxy",
+          "compiler": "0.8.16+commit.07a7930e",
+          "files": 9,
+          "patterns": [],
+          "address": "0xa13baf47339d63b743e7da8741db5456dac1e556"
+        },
+        {
+          "name": "ScrollChain",
+          "compiler": "0.8.24+commit.e11b9ed9",
+          "files": 15,
+          "patterns": [],
+          "address": "0x0a20703878e68e587c59204cc0ea86098b8c3ba7"
+        }
+      ],
+      "source_name": "ScrollChain",
+      "dependencies": [],
+      "families": [],
+      "dependency_families": [
+        "bn254"
+      ],
+      "findings": [],
+      "source_patterns": [],
+      "app_category": "rollup",
+      "readiness": "UPGRADEABLE",
+      "recommendations": [
+        "Plan a proof-system change to a hash-based (FRI/STARK-style) verifier; keep the verifier address behind an upgradeable router so it can be replaced."
+      ],
+      "pq_dependency": true,
+      "label": "Scroll ScrollChain",
+      "notes": "rollup contract",
+      "storage_dependencies": [
+        "0xb15417122fb6e853d84e498517268d33d7301e74"
+      ]
+    },
+    {
+      "address": "0xb15417122fb6e853d84e498517268d33d7301e74",
+      "chain_id": 1,
+      "block": "0x195f7b7",
+      "code_size": 1004,
+      "proxy": {
+        "kind": "none",
+        "implementations": [],
+        "admin": null,
+        "admin_source": null,
+        "uups": false,
+        "upgrade_selectors": [],
+        "upgradeable": false
+      },
+      "analysis_caveats": {
+        "unresolved_call_sites": 1,
+        "unresolved_jumps": 1,
+        "truncated": false
+      },
+      "source": [
+        {
+          "name": "ZkEvmVerifierPostFeynman",
+          "compiler": "0.8.24+commit.e11b9ed9",
+          "files": 3,
+          "patterns": [],
+          "address": "0xb15417122fb6e853d84e498517268d33d7301e74"
+        }
+      ],
+      "source_name": "ZkEvmVerifierPostFeynman",
+      "dependencies": [
+        {
+          "address": "0x0d2a59fd7060460f07c30c2817b4e79576da01c6",
+          "chain_id": 1,
+          "block": "0x195f7b7",
+          "code_size": 19749,
+          "proxy": {
+            "kind": "none",
+            "implementations": [],
+            "admin": null,
+            "admin_source": null,
+            "uups": false,
+            "upgrade_selectors": [],
+            "upgradeable": false
+          },
+          "analysis_caveats": {
+            "unresolved_call_sites": 1,
+            "unresolved_jumps": 2,
+            "truncated": false
+          },
+          "source": [],
+          "source_name": null,
+          "dependencies": [],
+          "families": [
+            "bn254"
+          ],
+          "dependency_families": [],
+          "findings": [
+            {
+              "where": "self:0x0d2a59fd7060460f07c30c2817b4e79576da01c6",
+              "kind": "precompile-call",
+              "family": "modexp",
+              "class": "REVIEW",
+              "detail": "STATICCALL to MODEXP (0x05): big-integer modular exponentiation",
+              "pcs": [
+                7692,
+                13206,
+                13764
+              ]
+            },
+            {
+              "where": "self:0x0d2a59fd7060460f07c30c2817b4e79576da01c6",
+              "kind": "precompile-call",
+              "family": "bn254",
+              "class": "PQ-MIGRATE",
+              "detail": "STATICCALL to BN254_MUL (0x07): alt_bn128 G1 scalar multiplication",
+              "pcs": [
+                15560,
+                15658,
+                15756,
+                15854,
+                15952,
+                16108,
+                16264,
+                16420
+              ]
+            },
+            {
+              "where": "self:0x0d2a59fd7060460f07c30c2817b4e79576da01c6",
+              "kind": "precompile-call",
+              "family": "bn254",
+              "class": "PQ-MIGRATE",
+              "detail": "STATICCALL to BN254_ADD (0x06): alt_bn128 G1 addition",
+              "pcs": [
+                15613,
+                15711,
+                15809,
+                15907,
+                16005,
+                16161,
+                16317,
+                16473
+              ]
+            },
+            {
+              "where": "self:0x0d2a59fd7060460f07c30c2817b4e79576da01c6",
+              "kind": "precompile-call",
+              "family": "bn254",
+              "class": "PQ-MIGRATE",
+              "detail": "STATICCALL to BN254_PAIRING (0x08): alt_bn128 optimal-ate pairing check",
+              "pcs": [
+                18442
+              ]
+            },
+            {
+              "where": "self:0x0d2a59fd7060460f07c30c2817b4e79576da01c6",
+              "kind": "curve-constant",
+              "family": "bn254",
+              "class": "PQ-MIGRATE",
+              "detail": "PUSH32 BN254 base-field prime q",
+              "pcs": [
+                67,
+                138,
+                182,
+                218,
+                254
+              ]
+            },
+            {
+              "where": "self:0x0d2a59fd7060460f07c30c2817b4e79576da01c6",
+              "kind": "curve-constant",
+              "family": "bn254",
+              "class": "PQ-MIGRATE",
+              "detail": "PUSH32 BN254 scalar-field prime r",
+              "pcs": [
+                100,
+                7639,
+                13153,
+                13711,
+                18621,
+                18712
+              ]
+            }
+          ],
+          "source_patterns": [],
+          "app_category": "zk-verifier",
+          "readiness": "REPOINTABLE",
+          "recommendations": [
+            "Plan a proof-system change to a hash-based (FRI/STARK-style) verifier; keep the verifier address behind an upgradeable router so it can be replaced."
+          ],
+          "pq_dependency": true,
+          "via": "address constant / immutable in parent bytecode"
+        }
+      ],
+      "families": [],
+      "dependency_families": [
+        "bn254"
+      ],
+      "findings": [],
+      "source_patterns": [],
+      "app_category": "zk-verifier",
+      "readiness": "REPOINTABLE",
+      "recommendations": [
+        "Plan a proof-system change to a hash-based (FRI/STARK-style) verifier; keep the verifier address behind an upgradeable router so it can be replaced."
+      ],
+      "pq_dependency": true,
+      "parent": {
+        "address": "0xa13baf47339d63b743e7da8741db5456dac1e556",
+        "can_repoint": true
+      },
+      "label": "Scroll ZkEvmVerifierPostFeynman",
+      "notes": "latestVerifier(10) of Scroll MultipleVersionRollupVerifier 0x4CEA3E866e7c57fD75CB0CA3E9F5f1151D4Ead3F, which ScrollChain.verifier() points to"
+    },
+    {
+      "address": "0xd19d4b5d358258f05d7b411e21a1460d11b0876f",
+      "chain_id": 1,
+      "block": "0x195f7b7",
+      "code_size": 2227,
+      "proxy": {
+        "kind": "eip1967",
+        "implementations": [
+          "0x052b73d934e9412045bf731574463fd026d74645"
+        ],
+        "admin": "0xf5058616517c068c7b8c7ebc69ff636ade9066d6",
+        "admin_source": "eip1967.admin",
+        "uups": false,
+        "upgrade_selectors": [],
+        "upgradeable": true
+      },
+      "analysis_caveats": {
+        "unresolved_call_sites": 15,
+        "unresolved_jumps": 19,
+        "truncated": false
+      },
+      "source": [
+        {
+          "name": "TransparentUpgradeableProxy",
+          "compiler": "0.8.9+commit.e5eed63a",
+          "files": 14,
+          "patterns": [],
+          "address": "0xd19d4b5d358258f05d7b411e21a1460d11b0876f"
+        },
+        {
+          "name": "LineaRollup",
+          "compiler": "0.8.33+commit.64118f21",
+          "files": 57,
+          "patterns": [
+            {
+              "pattern": "KZG point evaluation",
+              "family": "kzg-bls12-381",
+              "meaning": "EIP-4844 point-evaluation precompile used",
+              "count": 1,
+              "files": [
+                "Eip4844BlobAcceptor.sol"
+              ]
+            }
+          ],
+          "address": "0x052b73d934e9412045bf731574463fd026d74645"
+        }
+      ],
+      "source_name": "LineaRollup",
+      "dependencies": [],
+      "families": [
+        "bls12-381",
+        "bn254",
+        "kzg-bls12-381"
+      ],
+      "dependency_families": [],
+      "findings": [
+        {
+          "where": "implementation:0x052b73d934e9412045bf731574463fd026d74645",
+          "kind": "curve-constant",
+          "family": "bn254",
+          "class": "PQ-MIGRATE",
+          "detail": "PUSH32 BN254 scalar-field prime r",
+          "pcs": [
+            14673
+          ]
+        },
+        {
+          "where": "implementation:0x052b73d934e9412045bf731574463fd026d74645",
+          "kind": "curve-constant",
+          "family": "bls12-381",
+          "class": "PQ-MIGRATE",
+          "detail": "PUSH32 BLS12-381 scalar-field prime r",
+          "pcs": [
+            17980,
+            18246
+          ]
+        }
+      ],
+      "source_patterns": [
+        "KZG point evaluation"
+      ],
+      "app_category": "zk-verifier",
+      "readiness": "UPGRADEABLE",
+      "recommendations": [
+        "Plan a proof-system or aggregate-signature change (hash-based aggregation per the Ethereum PQ roadmap); keep the verifier swappable.",
+        "Plan a proof-system change to a hash-based (FRI/STARK-style) verifier; keep the verifier address behind an upgradeable router so it can be replaced.",
+        "Blob (EIP-4844) proofs follow the L1 data-availability commitment change in the Ethereum PQ roadmap; keep blob-proof verification on an upgradeable path."
+      ],
+      "pq_dependency": true,
+      "label": "Linea Rollup",
+      "notes": "rollup contract"
+    },
+    {
+      "address": "0x0b3943f4b1397c7a9f268d8b84f127a78c66414c",
+      "chain_id": 1,
+      "block": "0x195f7b7",
+      "code_size": 9118,
+      "proxy": {
+        "kind": "none",
+        "implementations": [],
+        "admin": null,
+        "admin_source": null,
+        "uups": false,
+        "upgrade_selectors": [],
+        "upgradeable": false
+      },
+      "analysis_caveats": {
+        "unresolved_call_sites": 0,
+        "unresolved_jumps": 1,
+        "truncated": false
+      },
+      "source": [
+        {
+          "name": "PlonkVerifierFull",
+          "compiler": "0.8.33+commit.64118f21",
+          "files": 3,
+          "patterns": [
+            {
+              "pattern": "BN254 pairing",
+              "family": "bn254",
+              "meaning": "pairing-based proof verification",
+              "count": 1,
+              "files": [
+                "PlonkVerifierFull.sol"
+              ]
+            }
+          ],
+          "address": "0x0b3943f4b1397c7a9f268d8b84f127a78c66414c"
+        }
+      ],
+      "source_name": "PlonkVerifierFull",
+      "dependencies": [],
+      "families": [
+        "bn254"
+      ],
+      "dependency_families": [],
+      "findings": [
+        {
+          "where": "self:0x0b3943f4b1397c7a9f268d8b84f127a78c66414c",
+          "kind": "precompile-call",
+          "family": "hash",
+          "class": "SYMMETRIC",
+          "detail": "STATICCALL to SHA256 (0x02): SHA-256 hash",
+          "pcs": [
+            2574,
+            2661,
+            2787,
+            2876,
+            4007,
+            4123,
+            4251,
+            4687
+          ]
+        },
+        {
+          "where": "self:0x0b3943f4b1397c7a9f268d8b84f127a78c66414c",
+          "kind": "precompile-call",
+          "family": "bn254",
+          "class": "PQ-MIGRATE",
+          "detail": "STATICCALL to BN254_MUL (0x07): alt_bn128 G1 scalar multiplication",
+          "pcs": [
+            4896,
+            8502,
+            8545,
+            8588,
+            8659
+          ]
+        },
+        {
+          "where": "self:0x0b3943f4b1397c7a9f268d8b84f127a78c66414c",
+          "kind": "precompile-call",
+          "family": "bn254",
+          "class": "PQ-MIGRATE",
+          "detail": "STATICCALL to BN254_PAIRING (0x08): alt_bn128 optimal-ate pairing check",
+          "pcs": [
+            5498
+          ]
+        },
+        {
+          "where": "self:0x0b3943f4b1397c7a9f268d8b84f127a78c66414c",
+          "kind": "precompile-call",
+          "family": "bn254",
+          "class": "PQ-MIGRATE",
+          "detail": "STATICCALL to BN254_ADD (0x06): alt_bn128 G1 addition",
+          "pcs": [
+            8405,
+            8459,
+            8615,
+            8686
+          ]
+        },
+        {
+          "where": "self:0x0b3943f4b1397c7a9f268d8b84f127a78c66414c",
+          "kind": "precompile-call",
+          "family": "modexp",
+          "class": "REVIEW",
+          "detail": "STATICCALL to MODEXP (0x05): big-integer modular exponentiation",
+          "pcs": [
+            8805
+          ]
+        },
+        {
+          "where": "self:0x0b3943f4b1397c7a9f268d8b84f127a78c66414c",
+          "kind": "curve-constant",
+          "family": "bn254",
+          "class": "PQ-MIGRATE",
+          "detail": "PUSH32 BN254 base-field prime q",
+          "pcs": [
+            4920,
+            5107,
+            7974
+          ]
+        }
+      ],
+      "source_patterns": [
+        "BN254 pairing"
+      ],
+      "app_category": "zk-verifier",
+      "readiness": "REPOINTABLE",
+      "recommendations": [
+        "Plan a proof-system change to a hash-based (FRI/STARK-style) verifier; keep the verifier address behind an upgradeable router so it can be replaced."
+      ],
+      "pq_dependency": true,
+      "parent": {
+        "address": "0xd19d4b5d358258f05d7b411e21a1460d11b0876f",
+        "can_repoint": true
+      },
+      "label": "Linea PlonkVerifierFull",
+      "notes": "verifiers(0) of Linea Rollup"
+    },
+    {
+      "address": "0x1c3a3da552b8662cd69538356b1e7c2e9cc1ebd8",
+      "chain_id": 1,
+      "block": "0x195f7b7",
+      "code_size": 22983,
+      "proxy": {
+        "kind": "none",
+        "implementations": [],
+        "admin": null,
+        "admin_source": null,
+        "uups": false,
+        "upgrade_selectors": [],
+        "upgradeable": false
+      },
+      "analysis_caveats": {
+        "unresolved_call_sites": 0,
+        "unresolved_jumps": 1,
+        "truncated": false
+      },
+      "source": [
+        {
+          "name": "FflonkVerifier",
+          "compiler": "0.8.20+commit.a1b79de6",
+          "files": 1,
+          "patterns": [],
+          "address": "0x1c3a3da552b8662cd69538356b1e7c2e9cc1ebd8"
+        }
+      ],
+      "source_name": "FflonkVerifier",
+      "dependencies": [],
+      "families": [
+        "bn254"
+      ],
+      "dependency_families": [],
+      "findings": [
+        {
+          "where": "self:0x1c3a3da552b8662cd69538356b1e7c2e9cc1ebd8",
+          "kind": "precompile-call",
+          "family": "bn254",
+          "class": "PQ-MIGRATE",
+          "detail": "STATICCALL to BN254_ADD (0x06): alt_bn128 G1 addition",
+          "pcs": [
+            20721,
+            20820,
+            20921
+          ]
+        },
+        {
+          "where": "self:0x1c3a3da552b8662cd69538356b1e7c2e9cc1ebd8",
+          "kind": "precompile-call",
+          "family": "bn254",
+          "class": "PQ-MIGRATE",
+          "detail": "STATICCALL to BN254_MUL (0x07): alt_bn128 G1 scalar multiplication",
+          "pcs": [
+            20774,
+            20875
+          ]
+        },
+        {
+          "where": "self:0x1c3a3da552b8662cd69538356b1e7c2e9cc1ebd8",
+          "kind": "precompile-call",
+          "family": "bn254",
+          "class": "PQ-MIGRATE",
+          "detail": "STATICCALL to BN254_PAIRING (0x08): alt_bn128 optimal-ate pairing check",
+          "pcs": [
+            22743
+          ]
+        },
+        {
+          "where": "self:0x1c3a3da552b8662cd69538356b1e7c2e9cc1ebd8",
+          "kind": "curve-constant",
+          "family": "bn254",
+          "class": "PQ-MIGRATE",
+          "detail": "PUSH32 BN254 scalar-field prime r",
+          "pcs": [
+            109,
+            161,
+            213,
+            265,
+            320,
+            375,
+            430,
+            485
+          ]
+        },
+        {
+          "where": "self:0x1c3a3da552b8662cd69538356b1e7c2e9cc1ebd8",
+          "kind": "curve-constant",
+          "family": "bn254",
+          "class": "PQ-MIGRATE",
+          "detail": "PUSH32 BN254 base-field prime q",
+          "pcs": [
+            3453,
+            3488,
+            3530,
+            22233,
+            22531
+          ]
+        }
+      ],
+      "source_patterns": [],
+      "app_category": "zk-verifier",
+      "readiness": "REPOINTABLE",
+      "recommendations": [
+        "Plan a proof-system change to a hash-based (FRI/STARK-style) verifier; keep the verifier address behind an upgradeable router so it can be replaced."
+      ],
+      "pq_dependency": true,
+      "parent": {
+        "address": "0x5132a183e9f3cb7c848b0aac5ae0c4f0491b7ab2",
+        "can_repoint": true
+      },
+      "label": "Polygon zkEVM FflonkVerifier",
+      "notes": "rollupTypeMap(1).verifier of PolygonRollupManager"
+    },
+    {
+      "address": "0x00000000219ab540356cbb839cbe05303d7705fa",
+      "chain_id": 1,
+      "block": "0x195f7b7",
+      "code_size": 6358,
+      "proxy": {
+        "kind": "none",
+        "implementations": [],
+        "admin": null,
+        "admin_source": null,
+        "uups": false,
+        "upgrade_selectors": [],
+        "upgradeable": false
+      },
+      "analysis_caveats": {
+        "unresolved_call_sites": 2,
+        "unresolved_jumps": 3,
+        "truncated": false
+      },
+      "source": [
+        {
+          "name": "DepositContract",
+          "compiler": "0.6.11+commit.5ef660b1",
+          "files": 1,
+          "patterns": [],
+          "address": "0x00000000219ab540356cbb839cbe05303d7705fa"
+        }
+      ],
+      "source_name": "DepositContract",
+      "dependencies": [],
+      "families": [],
+      "dependency_families": [],
+      "findings": [
+        {
+          "where": "self:0x00000000219ab540356cbb839cbe05303d7705fa",
+          "kind": "precompile-call",
+          "family": "hash",
+          "class": "SYMMETRIC",
+          "detail": "STATICCALL to SHA256 (0x02): SHA-256 hash",
+          "pcs": [
+            2120,
+            2372,
+            2624,
+            3109,
+            3482,
+            3712,
+            4209,
+            4535
+          ]
+        }
+      ],
+      "source_patterns": [],
+      "app_category": "other",
+      "readiness": "NO-PQ-DEPENDENCY",
+      "recommendations": [],
+      "pq_dependency": false,
+      "label": "Beacon Deposit Contract",
+      "notes": "control: SHA-256 only"
+    }
+  ]
+}
