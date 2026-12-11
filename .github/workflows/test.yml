@@ -14,3 +14,21 @@ jobs:
       - uses: actions/checkout@v4
       - uses: foundry-rs/foundry-toolchain@v1
       - run: cd fixtures && forge test && FOUNDRY_PROFILE=viair forge test
+  onchain-pq:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Python models (Keccak vs hashlib, NTT vs schoolbook)
+        run: cd onchain/tools && python keccak_model.py && python ntt_model.py
+      - name: Generated Solidity and KAT JSON are reproducible
+        run: |
+          cd onchain/tools
+          python gen_keccak.py > ../src/lib/Keccak.sol
+          python gen_falcon.py
+          python gen_vectors.py kat
+          git diff --exit-code
+      - name: Foundry tests (official KATs, differential corpus, hybrid account)
+        run: cd onchain && forge test -vv
