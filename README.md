@@ -108,6 +108,21 @@ Notes:
   hidden. Verified source fills some of these gaps. For example, the KZG call in Linea is
   unresolved in bytecode but found in source.
 
+## BN254 classical security level (literature review)
+
+In December 2026 two public posts claimed that BN254 is classically weak. One gives no number;
+the other claims a ~68-bit one-time precomputation from an unreleased paper. The full review,
+with citations, is in [`docs/bn254-security-level.md`](docs/bn254-security-level.md). In short:
+
+- **~100 bits** is the best-supported published estimate (Barbulescu-Duquesne 2019).
+- **80 bits** comes from a one-line statement in EIP-2537. A Dec 2026 preprint
+  ([ePrint 2026/2831](https://eprint.iacr.org/2026/2831)) supports "below 80" only under one
+  benchmark normalisation, so this figure is **uncertain**.
+- **68 bits** is **not supported by public evidence yet**: the paper is unreleased and there is
+  no independent review.
+- Either way, BN254 is below its original ~128-bit target and is not post-quantum. The
+  migration recommendations above apply regardless.
+
 ## Usage
 
 Python 3.9+, standard library only.
@@ -154,6 +169,7 @@ pq_evm_scan/
   source.py      Sourcify verified-source pattern scan
   readiness.py   readiness label, app-layer category, generic recommendations
   scan.py cli.py report.py
+docs/bn254-security-level.md  BN254 literature review
 targets/mainnet.json   scanned addresses (and how verifier addresses were resolved)
 reports/               JSON + Markdown output
 fixtures/              Foundry fixture project (prebuilt artifacts committed)
