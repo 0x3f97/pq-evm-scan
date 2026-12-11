@@ -16,8 +16,8 @@ It works like a dependency scanner. Give it an RPC and some contract addresses, 
    whether an admin or owner is still present.
 3. **A migration-readiness label and a generic recommendation for each contract.**
 
-It is an inventory tool. It does not attack anything, estimate attack costs or rank how
-"broken" a curve is. It only says *where* elliptic-curve and pairing cryptography sits, and
+It is an inventory tool. It does not attack anything or produce its own attack-cost
+estimates; the BN254 section below only summarizes published estimates. It only says *where* elliptic-curve and pairing cryptography sits, and
 *how* each contract could swap it out.
 
 ## Why these primitives
