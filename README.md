@@ -123,6 +123,37 @@ with citations, is in [`docs/bn254-security-level.md`](docs/bn254-security-level
 - Either way, BN254 is below its original ~128-bit target and is not post-quantum. The
   migration recommendations above apply regardless.
 
+## On-chain PQ signature verification (`onchain/`)
+
+The scanner shows where ECDSA sits. `onchain/` builds what could replace it: Solidity verifiers
+for **Falcon-512** and **ML-DSA-44**, plus a smart account that migrates from ECDSA to PQ.
+The design, security notes and open problems are in
+[`docs/pq-onchain-verification.md`](docs/pq-onchain-verification.md).
+
+- **Falcon-512** (round-3 spec): passes all **100/100** official `falcon512-KAT.rsp` vectors and a
+  107-case differential corpus against the reference C `crypto_sign_open`.
+- **ML-DSA-44** (FIPS 204, pure mode with context): passes the NIST **ACVP** ML-DSA-44 sigVer
+  groups (pure, internal, external-mu; 45 cases) and a 43-case differential corpus against
+  dilithium-py. HashML-DSA, ML-DSA-65/87 and FN-DSA (FIPS 206, still a draft) are **not** implemented.
+- **Keccak-f[1600]/SHAKE** in Solidity (~54k gas per permutation), because the `KECCAK256` opcode cannot produce SHAKE output.
+- **`HybridPQAccount`**: ECDSA_ONLY → HYBRID (ECDSA **and** Falcon) → PQ_ONLY, one-way, with
+  Falcon key rotation, proof of possession and ERC-4337 `validateUserOp`. It is a prototype and has not been audited.
+
+| Verification (execution gas, one CALL) | Gas | Calldata (sig + key) |
+|---|---|---|
+| ecrecover (precompile) | 3,386 | 65 B |
+| P-256: RIP-7212 / EIP-7951 precompile | 3,450 / 6,900 (spec) | 128 B |
+| Falcon-512, raw key | 1,674,687 | 655 + 897 B |
+| Falcon-512, pre-expanded key | 1,441,710 | 655 B (key stored) |
+| ML-DSA-44, raw key | 9,276,927 | 2,420 + 1,312 B |
+| ML-DSA-44, pre-expanded key | 2,539,562 | 2,420 B (key stored) |
+| Hybrid account execute (ECDSA + Falcon) | 1,501,039 | |
+| Draft precompiles: EIP-8052 Falcon / EIP-8051 ML-DSA-65 | 3,000 / 17,000 (proposed) | |
+
+```sh
+cd onchain && forge test -vv      # KATs, ACVP, differential corpora, account stages, gas table
+```
+
 ## Usage
 
 Python 3.9+, standard library only.
@@ -170,6 +201,8 @@ pq_evm_scan/
   readiness.py   readiness label, app-layer category, generic recommendations
   scan.py cli.py report.py
 docs/bn254-security-level.md  BN254 literature review
+docs/pq-onchain-verification.md  on-chain Falcon/ML-DSA verification: design, gas, security
+onchain/               Foundry project: Keccak/SHAKE, Falcon-512, ML-DSA-44, HybridPQAccount
 targets/mainnet.json   scanned addresses (and how verifier addresses were resolved)
 reports/               JSON + Markdown output
 fixtures/              Foundry fixture project (prebuilt artifacts committed)
@@ -177,7 +210,7 @@ fixtures/              Foundry fixture project (prebuilt artifacts committed)
 
 ## 中文简介
 
-pq-evm-scan 是一个只读的以太坊合约「后量子迁移就绪度」清单工具，类似依赖扫描器。它会列出合约依赖了哪些椭圆曲线和配对密码学：ecrecover、BN254、KZG、BLS12-381、P-256 预编译，以及 ERC-1271、permit、Safe 多签、4337 等签名模式。它还会判断合约能否通过代理升级或重新指向新验证器来替换这些原语，并给出迁移建议，例如 4337 账户验证替换、ML-DSA / SLH-DSA 签名、改用基于哈希的证明系统。我们对 16 个主网核心合约做了实测：13 个依赖椭圆曲线或配对，四大 zk rollup 的验证器都可以重新指向，Permit2、UNI 和 Safe 单例则只能重新部署。本工具不做任何攻击研究。
+pq-evm-scan 是一个只读的以太坊合约「后量子迁移就绪度」清单工具，类似依赖扫描器。它会列出合约依赖了哪些椭圆曲线和配对密码学：ecrecover、BN254、KZG、BLS12-381、P-256 预编译，以及 ERC-1271、permit、Safe 多签、4337 等签名模式。它还会判断合约能否通过代理升级或重新指向新验证器来替换这些原语，并给出迁移建议，例如 4337 账户验证替换、ML-DSA / SLH-DSA 签名、改用基于哈希的证明系统。我们对 16 个主网核心合约做了实测：13 个依赖椭圆曲线或配对，四大 zk rollup 的验证器都可以重新指向，Permit2、UNI 和 Safe 单例则只能重新部署。此外，`onchain/` 目录用 Solidity 实现了 Falcon-512 和 ML-DSA-44 的链上验签：Falcon-512 通过全部 100 个官方 KAT，ML-DSA-44 通过 NIST ACVP 测试向量。单次验签约 144 万 gas（Falcon，预展开公钥）和 254 万 gas（ML-DSA-44，预展开公钥）。目录里还有一个从 ECDSA 经混合签名迁移到纯后量子签名的智能账户原型。本工具不做任何攻击研究。
 
 ## License
 

@@ -28,7 +28,8 @@ jobs:
           cd onchain/tools
           python gen_keccak.py > ../src/lib/Keccak.sol
           python gen_falcon.py
+          python gen_mldsa.py
           python gen_vectors.py kat
           git diff --exit-code
-      - name: Foundry tests (official KATs, differential corpus, hybrid account)
+      - name: Foundry tests (Falcon KATs, ML-DSA ACVP, differential corpora, hybrid account, gas table)
         run: cd onchain && forge test -vv

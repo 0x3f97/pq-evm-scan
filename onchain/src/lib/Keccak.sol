@@ -260,6 +260,27 @@ library Keccak {
         }
     }
 
+    /// @dev Re-zero the lanes so one allocation can run several independent sponges.
+    function reset(uint256 st) internal pure {
+        assembly ("memory-safe") {
+            calldatacopy(st, calldatasize(), 800)
+        }
+    }
+
+    /// @dev Write lanes 0..lanes-1 of the current block to `out` as little-endian bytes
+    ///      (8 bytes per lane). Writes up to 24 bytes past `out + 8*lanes`; callers keep slack.
+    function squeezeLanes(uint256 st, uint256 out, uint256 lanes) internal pure {
+        assembly ("memory-safe") {
+            for { let i := 0 } lt(i, lanes) { i := add(i, 1) } {
+                let v := mload(add(st, shl(5, i)))
+                v := or(shr(8, and(v, 0xff00ff00ff00ff00)), shl(8, and(v, 0x00ff00ff00ff00ff)))
+                v := or(shr(16, and(v, 0xffff0000ffff0000)), shl(16, and(v, 0x0000ffff0000ffff)))
+                v := or(shr(32, v), shl(32, and(v, 0xffffffff)))
+                mstore(add(out, shl(3, i)), shl(192, v))
+            }
+        }
+    }
+
     /// @dev One-shot SHAKE (rate 136 = SHAKE256, 168 = SHAKE128) with `outLen` output bytes.
     function shake(uint256 rate, bytes memory input, uint256 outLen) internal pure returns (bytes memory out) {
         uint256 st = init();
